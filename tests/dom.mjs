@@ -34,6 +34,7 @@ export async function boot({ store = {}, mutate = null, at = null } = {}) {
   if (mutate) mutate(season);
   const files = {
     "sprites.json": season,
+    "sprites-treasure.json": lire("sprites-treasure.json"),
     "sprites-override.json": lire("sprites-override.json"),
     "sprites-legacy.json": lire("sprites-legacy.json"),
   };

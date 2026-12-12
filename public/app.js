@@ -20,7 +20,8 @@ const $ = (id) => document.getElementById(id);
    `store: null` marque une galerie, en lecture seule ; la mecanique reste en
    place, sans collection qui s'en serve pour l'instant. */
 const COLLECTIONS = {
-  current: { file: "sprites.json",          store: "capsule-override.treasure.v1", label: "Saison en cours", icons: "sprites" },
+  current: { file: "sprites.json",          store: "capsule-override.infinite.v1", label: "Saison en cours", icons: "sprites" },
+  treasure:{ file: "sprites-treasure.json", store: "capsule-override.treasure.v1", label: "Treasure Hunters", icons: "sprites", over: true },
   override:{ file: "sprites-override.json", store: "capsule-override.store.v4",    label: "Override",        icons: "sprites", over: true },
   legacy:  { file: "sprites-legacy.json",   store: "capsule-override.legacy.v1",   label: "Runners",         icons: "sprites", over: true }
 };
@@ -554,6 +555,52 @@ function flushStore() {
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) flushStore(); });
 window.addEventListener("pagehide", flushStore);
+
+/* Les esprits qui reviennent d'une saison passee. Fortnite Infinite a rouvert
+   sept esprits de Runners, et le jeu les rend tels qu'on les avait laisses :
+   un esprit maitrise revient maitrise. L'app fait pareil. Une fiche qui porte
+   `carry` reprend, une seule fois, la coche de sa saison d'origine.
+   La saison d'origine n'est que lue, jamais modifiee. La reprise est notee
+   dans sa propre clef, par saison, esprit et variante : decocher ensuite dans
+   la nouvelle saison est un choix, il ne doit pas etre defait au prochain
+   chargement, ni par Tout effacer. Une coche posee plus tard dans Runners,
+   elle, est encore reprise, puisque rien n'avait ete repris jusque-la. */
+const K_CARRY = "capsule-override.carry.v1";
+function carryOver() {
+  const porteurs = state.catalogue.sprites.filter((s) => s.carry);
+  if (!porteurs.length || readOnly()) return;
+  let faits = {};
+  try { faits = JSON.parse(localStorage.getItem(K_CARRY) || "{}") || {}; } catch { faits = {}; }
+  const ici = (faits[storeKey()] ||= {});
+  const lues = new Map();
+  const origine = (key) => {
+    if (!lues.has(key)) {
+      let entries = {};
+      try { entries = JSON.parse(localStorage.getItem(key) || "{}")?.entries || {}; } catch { entries = {}; }
+      lues.set(key, entries);
+    }
+    return lues.get(key);
+  };
+  let note = false;
+  let coche = false;
+  for (const sprite of porteurs) {
+    const from = COLLECTIONS[sprite.carry.from]?.store;
+    if (!from || from === storeKey()) continue;
+    const avant = origine(from)[sprite.carry.id || sprite.id] || {};
+    for (const v of sprite.carry.variants || ["base"]) {
+      const cle = `${sprite.id}:${v}`;
+      const valeur = avant[v] === 2 ? 2 : avant[v] === 1 ? 1 : 0;
+      if (ici[cle] || !valeur) continue;
+      ici[cle] = true;
+      note = true;
+      if (statusOf(sprite.id, v) >= valeur) continue;
+      (state.entries[sprite.id] ||= {})[v] = valeur;
+      coche = true;
+    }
+  }
+  if (note) { try { localStorage.setItem(K_CARRY, JSON.stringify(faits)); } catch { /* plein */ } }
+  if (coche) saveStore({ immediate: true });
+}
 
 const statusOf = (spriteId, variant) => state.entries?.[spriteId]?.[variant] || 0;
 
@@ -2332,6 +2379,7 @@ async function loadCollection(which, { remember = true } = {}) {
   state.live = state.catalogue.sprites.filter((x) => x.released);
   state.denom = countPieces();
   state.entries = readStore();
+  carryOver();
 
   const passee = archive();
   const galerie = readOnly();

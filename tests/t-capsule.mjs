@@ -62,14 +62,14 @@ const TOUR_M = 2 * Math.PI * 56;
 
 /* Le centre du cadran pendant la saison. */
 {
-  const { document } = await boot({ at: Date.UTC(2026, 10, 10, 12, 0) });
+  const { document } = await boot({ at: Date.UTC(2027, 0, 15, 12, 0) });
   eq(document.getElementById("capsule-k").textContent, "Fin du passe", "libelle du centre");
   ok(/^\d+ j/.test(document.getElementById("deadline-v").textContent),
      `le centre compte les jours, obtenu ${document.getElementById("deadline-v").textContent}`);
   const sous = document.getElementById("deadline-sub").textContent;
-  ok(/5 d\u00e9c\./.test(sous), `date courte sous le rebours, obtenu ${JSON.stringify(sous)}`);
+  ok(/3 mars/.test(sous), `date courte sous le rebours, obtenu ${JSON.stringify(sous)}`);
   ok(!sous.includes("\n") && sous.length <= 16, `la date tient dans le disque (${sous.length} signes)`);
-  ok(document.getElementById("deadline-note").textContent.includes("5 d\u00e9cembre"),
+  ok(document.getElementById("deadline-note").textContent.includes("3 mars"),
      "la date longue reste sous la capsule");
   eq(document.getElementById("pass").hidden, false, "la regle de saison est visible");
   const marque = document.getElementById("pass-b").textContent;
@@ -82,11 +82,11 @@ const TOUR_M = 2 * Math.PI * 56;
 
 /* Trois jours avant : alerte. Apres : le centre s'eteint, la capsule reste. */
 {
-  const avant = await boot({ at: Date.UTC(2026, 11, 3, 12, 0) });
+  const avant = await boot({ at: Date.UTC(2027, 1, 28, 12, 0) });
   eq(avant.document.getElementById("capsule").dataset.soon, "true", "sous trois jours : alerte");
   eq(avant.document.getElementById("capsule").dataset.over, "false", "pas encore termine");
 
-  const apres = await boot({ at: Date.UTC(2026, 11, 8, 12, 0) });
+  const apres = await boot({ at: Date.UTC(2027, 2, 8, 12, 0) });
   const box = apres.document.getElementById("capsule");
   eq(box.dataset.over, "true", "apres l'echeance : eteint");
   eq(box.dataset.soon, "false", "plus rien a courir, plus d'alerte");
@@ -95,9 +95,9 @@ const TOUR_M = 2 * Math.PI * 56;
 }
 
 /* Les archives : pas d'echeance. Le centre ne doit pas afficher un rebours
-   arrete, et la regle de saison n'a plus de sens. Depuis le 1er novembre il y
-   en a deux — Override et Runners — et le bouton passe par les deux avant de
-   revenir a la saison en cours. Les deux doivent se comporter pareil : c'est
+   arrete, et la regle de saison n'a plus de sens. Depuis le 5 decembre il y
+   en a trois — Treasure Hunters, Override et Runners — et le bouton passe par
+   les trois avant de revenir a la saison en cours. Les deux doivent se comporter pareil : c'est
    la table des collections qui le dit, plus un nom de collection en dur. */
 {
   const { document, click, peek } = await boot();
@@ -105,7 +105,7 @@ const TOUR_M = 2 * Math.PI * 56;
     click(document.getElementById("btn-legacy"));
     await new Promise((r) => setTimeout(r, 40));
   };
-  for (const attendue of ["override", "legacy"]) {
+  for (const attendue of ["treasure", "override", "legacy"]) {
     await tour();
     eq(peek.state.which, attendue, `le bouton mene a ${attendue}`);
     eq(document.getElementById("capsule-k").textContent, "Archive", `libelle d'archive (${attendue})`);
@@ -117,17 +117,17 @@ const TOUR_M = 2 * Math.PI * 56;
     ok(document.querySelectorAll("#grid .pcell").length > 0, `on coche encore dans ${attendue}`);
   }
   await tour();
-  eq(peek.state.which, "current", "le troisieme clic ramene a la saison en cours");
+  eq(peek.state.which, "current", "le quatrieme clic ramene a la saison en cours");
   eq(document.getElementById("capsule-k").textContent, "Fin du passe", "et le rebours revient");
   ok(!document.body.classList.contains("is-legacy"), "l'ambiance patine est levee");
 }
 
 /* Plus aucune collection en lecture seule depuis que la galerie maison est
    sortie de public/. La mecanique reste dans l'app — elle resservira — mais
-   aucune des trois collections ne doit l'enclencher. */
+   aucune des quatre collections ne doit l'enclencher. */
 {
   const { document, click, peek } = await boot();
-  for (let i = 0; i < 3; i += 1) {
+  for (let i = 0; i < 4; i += 1) {
     click(document.getElementById("btn-legacy"));
     await new Promise((r) => setTimeout(r, 40));
     ok(!document.body.classList.contains("is-gallery"), `aucune galerie sur ${peek.state.which}`);
@@ -157,8 +157,8 @@ const TOUR_M = 2 * Math.PI * 56;
   click(document.getElementById("btn-legacy"));
   await new Promise((r) => setTimeout(r, 40));
   const archive = lignes();
-  ok(archive.length > 1, `Override garde ses paliers, obtenu ${JSON.stringify(archive)}`);
-  ok(archive.includes("A confirmer"), "y compris la rarete jamais communiquee d'Obsession");
+  ok(archive.length > 1, `Treasure Hunters garde ses paliers, obtenu ${JSON.stringify(archive)}`);
+  ok(archive.includes("A confirmer"), "y compris ses raretes jamais tranchees");
 }
 
 /* La feuille de style doit porter les trois ambiances, dans les trois

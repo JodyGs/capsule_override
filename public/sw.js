@@ -2,7 +2,7 @@
    Tous les chemins sont relatifs : l'app marche a la racine d'un domaine
    comme dans un sous-dossier (GitHub Pages, par exemple). */
 
-const VERSION = "capsule-v71";
+const VERSION = "capsule-v72";
 const CACHE = `${VERSION}-shell`;
 
 const SHELL = [
@@ -11,6 +11,7 @@ const SHELL = [
   "./styles.css",
   "./app.js",
   "./sprites.json",
+  "./sprites-treasure.json",
   "./sprites-override.json",
   "./sprites-legacy.json",
   "./manifest.webmanifest",
@@ -21,7 +22,30 @@ const SHELL = [
   "./icons/favicon-180.png",
 
   // Icones des esprits : indispensables pour que la liste reste lisible hors ligne.
-  // Treasure Hunters : les esprits de la saison en cours et leurs variantes.
+  // Fortnite Infinite : les dix nouveaux esprits et leurs variantes. Ceux qui
+  // reviennent de Runners reprennent leur illustration, deja precachee plus bas.
+  "./icons/sprites/i-fin.png",
+  "./icons/variants/i-fin-infinite.png",
+  "./icons/sprites/i-nox.png",
+  "./icons/variants/i-nox-infinite.png",
+  "./icons/sprites/i-stitchup.png",
+  "./icons/variants/i-stitchup-infinite.png",
+  "./icons/sprites/i-fixem.png",
+  "./icons/variants/i-fixem-infinite.png",
+  "./icons/sprites/i-dirk.png",
+  "./icons/variants/i-dirk-infinite.png",
+  "./icons/sprites/i-maddival.png",
+  "./icons/variants/i-maddival-infinite.png",
+  "./icons/sprites/i-specks.png",
+  "./icons/variants/i-specks-infinite.png",
+  "./icons/sprites/i-burdie.png",
+  "./icons/variants/i-burdie-infinite.png",
+  "./icons/sprites/i-durrry.png",
+  "./icons/variants/i-durrry-infinite.png",
+  "./icons/sprites/i-cammo.png",
+  "./icons/variants/i-cammo-infinite.png",
+  "./icons/variants/i-nox-outoftime.png",
+  // Treasure Hunters, en archive depuis le 5 decembre.
   "./icons/sprites/t-halfpeeld.png",
   "./icons/variants/t-halfpeeld-fortune.png",
   "./icons/variants/t-halfpeeld-cursed.png",

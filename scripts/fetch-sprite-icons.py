@@ -28,6 +28,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOGUES = [
     os.path.join(ROOT, "public", "sprites.json"),
+    os.path.join(ROOT, "public", "sprites-treasure.json"),
     os.path.join(ROOT, "public", "sprites-override.json"),
     os.path.join(ROOT, "public", "sprites-legacy.json"),
 ]
@@ -89,7 +90,13 @@ CATCH_SLUG = {
     "t-flacko": "lil-flacko", "t-sweetdreams": "sweet-dreams",
     "t-zee": "zee", "t-minimiku": "mini-miku", "t-squiplash": "squiplash",
     "t-oscar": "sir-oscar",
+    # Fortnite Infinite
+    "i-fin": "fin", "i-nox": "nox", "i-stitchup": "stitchup", "i-fixem": "fixem",
+    "i-dirk": "dirk", "i-maddival": "maddival", "i-specks": "specks",
+    "i-burdie": "burdie", "i-durrry": "durrry", "i-cammo": "cammo",
 }
+# Sprite Catch ecrit les variantes en toutes lettres, avec des tirets.
+CATCH_VARIANT = {"outoftime": "out-of-time"}
 _catch_cache = {}
 
 # Troisieme source, pour ce que les deux premieres n'ont pas. FN Sprite
@@ -252,7 +259,7 @@ def illustration(sprite_id, noms, variant):
             return fetch(noms, prefix), "wiki"
         except Exception as err:                   # noqa: BLE001
             erreurs.append(str(err))
-    url = catch_urls(sprite_id).get(variant)
+    url = catch_urls(sprite_id).get(CATCH_VARIANT.get(variant, variant))
     if url:
         return _telecharger_url(url), "spritecatch"
 

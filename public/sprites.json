@@ -1,52 +1,47 @@
 {
-  "season": "Treasure Hunters — mini-saison de fin de chapitre",
-  "code": "TREASURE",
-  "seasonStart": "2026-11-01",
+  "season": "Chapitre 8 Saison 1 — Fortnite Infinite",
+  "code": "INFINITE",
+  "seasonStart": "2026-12-05",
   "seasonEnd": {
-    "date": "2026-12-05",
+    "date": "2027-03-03",
     "time": "02:00",
     "timeConfirmed": false,
-    "note": "Epic n'a pas publie d'heure de fin : la page du passe renvoie a l'evenement de fin du chapitre, annonce pour le samedi 5 decembre. Une estimation isolee parlait du 30 novembre ; cinq sources tiennent le 5. Le rebours vise 2 h du matin a New York pour se tromper en avance. Epic annonce l'heure exacte la veille, et le minuteur du passe en jeu fait foi."
+    "note": "La page du passe de combat indique une fin le 3 mars 2027, heure de New York, sans heure precise. Le rebours vise 2 h du matin a New York pour se tromper en avance. Epic annonce l'heure exacte la veille, et le minuteur du passe en jeu fait foi."
   },
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-12",
   "news": {
-    "version": "2026-11-25",
-    "title": "Sir Oscar est sorti, la ligne Or aussi",
-    "date": "25 novembre 2026",
+    "version": "2026-12-12",
+    "title": "Fortnite Infinite est arrive",
+    "date": "12 decembre 2026",
     "lines": [
-      "Sir Oscar the Second se coche enfin : il est sorti le dimanche 22 novembre avec le capitaine Sir Oscar, boss de l'Oeil du tigre, qui peut le lacher. Il est Legendaire, et deux traqueurs sont d'accord.",
-      "La ligne Or est arrivee le meme jour : trois fois plus d'XP par elimination. Quatorze esprits la portent ; Doux reves, Transponder Snail et Zee n'en ont pas.",
-      "La saison passe a 17 esprits et 59 pieces. Vos coches ne bougent pas : l'Or s'ajoute a cote, en case vide.",
-      "Les raretes contestees le restent : Exmarks, Chester, Guide, Crapoulpe, l'escargot et Lil Uzi Vert Jr. gardent « A confirmer » tant que les sources ne s'accordent pas."
+      "Nouvelle saison : Fortnite Infinite, chapitre 8. Treasure Hunters passe en archive, avec toutes vos coches, dans le bouton de collection.",
+      "Dix nouveaux esprits, chacun avec sa forme Infinite, qui rapporte de la poussiere dans les lieux Infinite. Nox a aussi sa forme Out of Time, offerte pendant l'evenement du 5 decembre.",
+      "Sept esprits de Runners reviennent : Eau, Fantome et Peely depuis le 5 decembre, Air, Sept, Aura et Point Zero depuis le 12. Si vous les aviez coches dans Runners, ils le sont deja ici : l'app reprend vos coches, comme le jeu rend vos esprits maitrises.",
+      "La saison compte 17 esprits et 28 pieces. La forme Unvaulted des esprits qui reviennent n'est pas comptee : aucune source ne dit encore lesquels la portent.",
+      "La rarete d'Aura est contestee : Legendaire dans Runners, Epique chez les traqueurs cette saison. Elle reste « A confirmer »."
     ]
   },
-  "iconsNote": "Les illustrations viennent de Sprite Catch, et celles de Transponder Snail et de Lil Uzi Vert Jr. de FN Sprite Tracker : au 1er novembre, la Fortnite Wiki n'avait rien publie pour cette saison — les onze noms y renvoyaient une 404, testes un a un. Le script interroge la wiki d'abord et rebasculera dessus des qu'elle publiera. L'escargot est dessine a plat quand tous les autres sont en relief : ce n'est pas un remplissage mais le style de la collaboration One Piece — Fortnite.GG sert le meme fichier sous le nom interne de l'asset, identique octet pour octet.",
-  "namesNote": "Les noms sont ceux de la version francaise du jeu, releves dans l'annonce officielle d'Epic traduite : Mi-pelure, Guide, Varech, Crapoulpe et Doux reves ne s'appellent pas pareil en anglais. Le nom anglais reste en sous-titre, parce que c'est celui que portent les guides et les listes. Escargophone, absent de l'annonce, a ete releve directement dans le jeu : c'est la meme source qui l'avait fait entrer dans la liste.",
-  "rarityNote": "Epic n'a publie aucune rarete pour cette saison, et les traqueurs ne s'accordent pas. Sprite Catch et FN Sprite Tracker tombent d'accord sur les onze de l'annonce ; Fortnite.GG, qui lit la rarete dans les donnees de carte du jeu, en contredit quatre — Exmarks, Chester, Guide et Crapoulpe, chaque fois d'un cran plus bas. Les sept paliers sur lesquels les trois s'accordent sont publies. Les six fiches contestees — les quatre, l'escargot et Lil Uzi Vert Jr. — portent « A confirmer » et disent qui dit quoi. La couleur de la carte dans l'ecran Esprits du jeu tranchera.",
+  "iconsNote": "Les illustrations des dix nouveaux esprits viennent de Sprite Catch. Les esprits qui reviennent gardent celles de Runners : meme esprit, meme fichier. Le script interroge toujours la wiki d'abord, et rebasculera dessus des qu'elle publiera.",
+  "namesNote": "Les esprits qui reviennent gardent leur nom francais de Runners. Les dix nouveaux restent sous leur nom anglais, en attendant celui de la version francaise du jeu.",
+  "rarityNote": "Epic ne publie pas les raretes. Pour les dix nouveaux, Dexerto, AccountShark et Sprite Catch s'accordent palier par palier : elles sont publiees. Pour ceux qui reviennent, la rarete de Runners est reprise quand les sources de cette saison la confirment. Aura est contestee : Legendaire dans Runners, Epique chez deux traqueurs. Elle porte « A confirmer ».",
   "variants": [
     {
       "id": "base",
       "name": "Base",
       "note": "L'esprit dans sa forme d'origine.",
-      "find": "Reperez un avis de recherche sur un mur et arrachez-le : il se transforme en carte au tresor menant a un coffre a esprits enterre, que la pioche deterre."
+      "find": "Dans les coffres a esprits surtout, mais aussi en esprit errant a ramasser, dans les coffres et les ravitaillements, ou avec un Localisateur d'esprit qui fait apparaitre un coffre enterre. Il ne compte qu'une fois extrait : point d'extraction, extracteur portable ou deployable."
     },
     {
-      "id": "fortune",
-      "name": "Fortune",
-      "note": "Revele les coffres a proximite, en plus du pouvoir de l'esprit. Premiere des deux lignes de la saison, disponible des le lancement.",
-      "find": "Dans les coffres a esprits rouges, dits rubis, qui n'en donnent que des Fortune. Les avis de recherche et les cartes au tresor y menent aussi."
+      "id": "infinite",
+      "name": "Infinite",
+      "note": "Garde le pouvoir de l'esprit et rapporte de la poussiere d'esprit toutes les quelques secondes dans un lieu Infinite. Seuls les dix nouveaux esprits l'ont.",
+      "find": "N'apparait qu'une fois qu'un Infinite a plonge dans la partie : les coffres-forts s'ouvrent et les esprits Infinite sortent."
     },
     {
-      "id": "cursed",
-      "name": "Malediction",
-      "note": "Augmente vos chances de trouver des variantes d'esprits rares, mais l'eau vous blesse tant que l'esprit est equipe. Arrivee avec la semaine du capitaine Lil Uzi Vert, alors que les fichiers la portaient des le lancement. Mauvais mariage avec Varech et Barry O'Fish, dont les pouvoirs se jouent dans l'eau.",
-      "find": "Comme la base : avis de recherche, cartes au tresor et coffres a esprits. L'equiper augmente le taux des autres variantes rares."
-    },
-    {
-      "id": "gold",
-      "name": "Or",
-      "note": "Trois fois plus d'XP par elimination, en plus du pouvoir de l'esprit. Arrivee avec la semaine du capitaine Sir Oscar. Doux reves, Transponder Snail et Zee n'en ont pas.",
-      "find": "Comme la base : avis de recherche, cartes au tresor et coffres a esprits. Une Malediction equipee augmente vos chances de tomber dessus."
+      "id": "outoftime",
+      "name": "Out of Time",
+      "note": "Une forme etoilee, indigo, de Nox seul. Offerte a tous les joueurs presents a l'evenement en direct Out of Time, qui a ferme le chapitre 7. Aucune source ne dit si elle se ramasse encore.",
+      "find": "Distribuee pendant l'evenement de fin de chapitre."
     }
   ],
   "rarities": [
@@ -72,373 +67,342 @@
     }
   ],
   "order": [
-    "t-halfpeeld",
-    "t-repete",
-    "t-barry",
-    "t-exmarks",
-    "t-plundarrgh",
-    "t-chester",
-    "t-wayfinder",
-    "t-kelper",
-    "t-squibbly",
-    "t-flacko",
-    "t-sweetdreams",
-    "t-snail",
-    "t-liluzi",
-    "t-zee",
-    "t-minimiku",
-    "t-squiplash",
-    "t-oscar"
+    "i-fin",
+    "i-nox",
+    "i-stitchup",
+    "i-fixem",
+    "i-dirk",
+    "i-maddival",
+    "i-specks",
+    "i-burdie",
+    "i-durrry",
+    "i-cammo",
+    "l-water",
+    "l-ghost",
+    "l-peely",
+    "l-air",
+    "l-seven",
+    "l-aura",
+    "l-zeropoint"
   ],
-  "orderNote": "L'ordre est recopie de l'annonce officielle d'Epic, qui numerote les esprits de cette saison dans l'ecran de collection. Un esprit absent de cette liste se range a la fin.",
+  "orderNote": "L'ordre des dix nouveaux est recopie de la liste de lancement publiee par Vice, en attendant celui du Spritedeck. Les esprits qui reviennent suivent, dans l'ordre de leur retour. Un esprit absent de cette liste se range a la fin.",
   "sprites": [
     {
-      "id": "t-halfpeeld",
-      "name": "Mi-pelure",
-      "sub": "Halfpeel'd Sprite",
-      "rarity": "rare",
-      "released": true,
-      "effect": "Indique les eliminations sur la carte. Le rayon de detection augmente a chaque niveau.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-repete",
-      "name": "Re-Pete",
-      "sub": "Re-Pete Sprite",
-      "rarity": "rare",
-      "released": true,
-      "effect": "Rechargement plus rapide, avec une chance de recuperer les munitions.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-barry",
-      "name": "Barry O'Fish",
-      "sub": "Barry O'Fish Sprite",
-      "rarity": "rare",
-      "released": true,
-      "effect": "Consomme moins d'endurance en sprintant dans l'eau. Donne l'effet torgnole au niveau max.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-exmarks",
-      "name": "Exmarks",
-      "sub": "Exmarks Sprite",
-      "rarity": "unknown",
-      "released": true,
-      "effect": "Revele les cartes au tresor et les avis de recherche a proximite. Fait apparaitre une carte au tresor au niveau max.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · A prendre en premier : il raccourcit toutes les autres chasses · Rarete contestee : deux traqueurs la donnent Legendaire, un troisieme Epique",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-plundarrgh",
-      "name": "Plundarrgh",
-      "sub": "Plundarrgh Sprite",
+      "id": "i-fin",
+      "name": "Fin",
+      "sub": "Fin Sprite",
       "rarity": "mythic",
       "released": true,
-      "effect": "Ouvrez des coffres pour augmenter la vitesse de la pioche et de deplacement.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "effect": "Au niveau maximal, vous pouvez porter deux objets de rarete Infinite quand vous etes un Infinite. Eliminer d'autres Infinites le fait monter de niveau ; au maximum, il s'extrait tout seul et donne une arme de rang Infinite.",
+      "source": "Eliminations d'autres Infinites pour le faire monter · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
       "variants": [
         "base",
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite"
       ],
       "icon": true,
       "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite"
       ]
     },
     {
-      "id": "t-chester",
-      "name": "Chester",
-      "sub": "Chester Sprite",
-      "rarity": "unknown",
-      "released": true,
-      "effect": "Peut faire apparaitre du butin supplementaire dans les coffres et annule les degats de chute.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · Rarete contestee : deux traqueurs la donnent Legendaire, un troisieme Epique",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-wayfinder",
-      "name": "Guide",
-      "sub": "Wayfinder Sprite",
-      "rarity": "unknown",
-      "released": true,
-      "effect": "Revele les esprits a proximite et fait apparaitre du butin supplementaire dans les coffres enterres.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · A prendre en premier, avec Exmarks · Rarete contestee : deux traqueurs la donnent Epique, un troisieme Rare",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-kelper",
-      "name": "Varech",
-      "sub": "Kelper Sprite",
-      "rarity": "epic",
-      "released": true,
-      "effect": "Restaure des PV au fil du temps dans l'eau. Les soins augmentent a chaque niveau.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-squibbly",
-      "name": "Crapoulpe",
-      "sub": "Lil' Squibbly Sprite",
-      "rarity": "unknown",
-      "released": true,
-      "effect": "Sautez dans les coins de peche pour attraper du poisson et obtenir du butin bonus.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · Rarete contestee : deux traqueurs la donnent Legendaire, un troisieme Epique",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-flacko",
-      "name": "Lil' Flacko",
-      "sub": "Lil' Flacko Sprite · A$AP Rocky",
+      "id": "i-nox",
+      "name": "Nox",
+      "sub": "Nox Sprite",
       "rarity": "legendary",
       "released": true,
-      "effect": "Cree une petite onde de choc a l'atterrissage, repoussant les adversaires.",
-      "source": "Peut tomber du boss A$AP Rocky, a bord du S.S. Rocky, sur l'ile Croix-des-Os · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "effect": "Reduit tous les temps de recharge, un peu plus a chaque niveau.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
       "variants": [
         "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "variantHow": {
-        "base": "Le boss A$AP Rocky peut le lacher, sans garantie. Sinon, comme les autres : affiche, carte, coffre enterre."
-      },
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-sweetdreams",
-      "name": "Doux reves",
-      "sub": "Sweet Dreams Sprite",
-      "rarity": "mythic",
-      "released": true,
-      "effect": "Le cousin eloigne de l'esprit Reve. Octroie un objet aleatoire a chaque gain de niveau, jusqu'a un objet mythique au niveau maximal.",
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
-      "variants": [
-        "base"
-      ],
-      "icon": true
-    },
-    {
-      "id": "t-snail",
-      "name": "Escargophone",
-      "sub": "Transponder Snail Sprite · One Piece",
-      "rarity": "unknown",
-      "released": true,
-      "effect": "Donne des ressources supplementaires au ramassage, pour vous et vos equipiers.",
-      "unconfirmed": true,
-      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · Absent de l'annonce officielle : signale en partie, nomme Escargophone par le jeu et FeedJet dans ses fichiers · Rarete contestee : un traqueur le donne Epique, un autre Legendaire",
-      "variants": [
-        "base"
-      ],
-      "icon": true
-    },
-    {
-      "id": "t-liluzi",
-      "name": "Lil Uzi Vert Jr.",
-      "sub": "Lil Uzi Vert Jr. Sprite",
-      "rarity": "unknown",
-      "released": true,
-      "effect": "Declenche un Chug Splash quand vous restaurez votre bouclier. Le temps de recharge raccourcit a chaque niveau.",
-      "source": "Peut tomber du boss Lil Uzi Vert, capitaine de la semaine, avec son Lil' SMG · Avis de recherche · Coffres a esprits · Adversaires elimines · Rarete contestee : un traqueur le donne Mythique, deux autres Legendaire",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
-      ],
-      "variantHow": {
-        "base": "Le boss Lil Uzi Vert peut le lacher, sans garantie : Epic ecrit « peut etre a vous ». Sinon, comme les autres : avis, carte, coffre enterre."
-      },
-      "icon": true,
-      "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
-      ]
-    },
-    {
-      "id": "t-zee",
-      "name": "Zee",
-      "sub": "Zee Sprite",
-      "rarity": "mythic",
-      "released": true,
-      "effect": "Le retour de l'esprit du Point zero. Octroie des charges de ruee du Point zero qui se regenerent.",
-      "source": "Esprit secret, comme Doux reves : il n'apparait dans le menu qu'une fois obtenu · Localisateur fetiche ou echange · Avis de recherche · Coffres a esprits",
-      "variants": [
-        "base"
-      ],
-      "icon": true
-    },
-    {
-      "id": "t-minimiku",
-      "name": "Mini Miku",
-      "sub": "Mini Miku Sprite",
-      "rarity": "mythic",
-      "released": true,
-      "effect": "Octroie une Bulle d'amitie quand vous faites une emote avec d'autres joueurs.",
-      "source": "Arrive avec le Jour du capitaine Miku et Teto, a la Villa de l'amitie · Avis de recherche · Coffres a esprits · Adversaires elimines",
-      "variants": [
-        "base",
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite",
+        "outoftime"
       ],
       "icon": true,
       "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite",
+        "outoftime"
       ]
     },
     {
-      "id": "t-squiplash",
-      "name": "Squiplash",
-      "sub": "Squiplash Sprite",
-      "rarity": "epic",
+      "id": "i-stitchup",
+      "name": "Stitchup",
+      "sub": "Stitchup Sprite",
+      "rarity": "rare",
       "released": true,
-      "effect": "Deploie une grenade fumigene soignante quand vos PV sont bas.",
-      "source": "Arrive avec le Jour du capitaine Miku et Teto · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "effect": "Tous les objets de soin soignent davantage.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
       "variants": [
         "base",
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite"
       ],
       "icon": true,
       "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite"
       ]
     },
     {
-      "id": "t-oscar",
-      "name": "Sir Oscar the Second",
-      "sub": "Sir Oscar the Second Sprite",
+      "id": "i-fixem",
+      "name": "Fixem",
+      "sub": "Fixem Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Les vehicules que vous empruntez gagnent des PV et consomment moins de carburant.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "i-dirk",
+      "name": "Dirk",
+      "sub": "Dirk Sprite",
       "rarity": "legendary",
       "released": true,
-      "effect": "Augmente les degats de la pioche et donne un bref regain de vitesse quand votre bouclier se brise. Les deux bonus augmentent a chaque niveau.",
-      "source": "Peut tomber du boss Sir Oscar, capitaine de l'Oeil du tigre · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "effect": "Restez accroupi quelques secondes pour devenir invisible un moment, plus longtemps a chaque niveau.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
       "variants": [
         "base",
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite"
       ],
       "icon": true,
       "variantIcons": [
-        "fortune",
-        "cursed",
-        "gold"
+        "infinite"
+      ]
+    },
+    {
+      "id": "i-maddival",
+      "name": "Maddival",
+      "sub": "Maddival Sprite",
+      "rarity": "epic",
+      "released": true,
+      "effect": "Fait apparaitre une Bulle de bouclier Jr. quand votre bouclier se brise.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base",
+        "infinite"
       ],
-      "variantHow": {
-        "base": "Le boss Sir Oscar peut le lacher, sans garantie. Sinon, comme les autres : avis, carte, coffre enterre."
+      "icon": true,
+      "variantIcons": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "i-specks",
+      "name": "Specks",
+      "sub": "Specks Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Les autres esprits de votre inventaire recoivent une part de l'XP d'esprit que vous gagnez.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "i-burdie",
+      "name": "Burdie",
+      "sub": "Burdie Sprite",
+      "rarity": "epic",
+      "released": true,
+      "effect": "Vos coequipiers proches profitent d'une partie de chaque objet de soin que vous utilisez.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "i-durrry",
+      "name": "Durrry",
+      "sub": "Durrry Sprite",
+      "rarity": "epic",
+      "released": true,
+      "effect": "Les conteneurs peuvent contenir de la nourriture, et la nourriture soigne davantage.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "i-cammo",
+      "name": "Cammo",
+      "sub": "Cammo Sprite",
+      "rarity": "legendary",
+      "released": true,
+      "effect": "Donne des munitions a chaque niveau gagne ; au niveau maximal, chaque elimination en donne aussi.",
+      "source": "Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base",
+        "infinite"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "infinite"
+      ]
+    },
+    {
+      "id": "l-water",
+      "name": "Eau",
+      "sub": "Water Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Regenere le bouclier dans l'eau, pour vous et vos coequipiers proches.",
+      "source": "Revenu de Runners le 5 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-water",
+        "variants": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "l-ghost",
+      "name": "Fantome",
+      "sub": "Ghost Sprite",
+      "rarity": "epic",
+      "released": true,
+      "effect": "Accorde une breve invisibilite a chaque rechargement.",
+      "source": "Revenu de Runners le 5 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-ghost",
+        "variants": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "l-peely",
+      "name": "Peely",
+      "sub": "Peeky Peely Sprite",
+      "rarity": "legendary",
+      "released": true,
+      "effect": "Signale les esprits rares alentour, mais vous marque sur la carte. Portee de 40 m au niveau 1 a 80 m au niveau 5.",
+      "source": "Revenu de Runners le 5 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-peely",
+        "variants": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "l-air",
+      "name": "Air",
+      "sub": "Air Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Sprint plus rapide, saut plus haut, et plus aucun degat de chute.",
+      "source": "Revenu de Runners le 12 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-air",
+        "variants": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "l-seven",
+      "name": "Sept",
+      "sub": "Seven Sprite",
+      "rarity": "legendary",
+      "released": true,
+      "effect": "Les traces de pas ennemies deviennent visibles pour toute votre escouade.",
+      "source": "Revenu de Runners le 12 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-seven",
+        "variants": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "l-aura",
+      "name": "Aura",
+      "sub": "Aura Sprite",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Gagne une charge de Roche electrique apres avoir inflige assez de degats.",
+      "source": "Revenu de Runners le 12 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements · Rarete contestee : Legendaire dans Runners, Epique chez deux traqueurs cette saison",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-aura",
+        "variants": [
+          "base"
+        ]
+      }
+    },
+    {
+      "id": "l-zeropoint",
+      "name": "Point Zero",
+      "sub": "Zero Point Sprite",
+      "rarity": "mythic",
+      "released": true,
+      "effect": "Fait apparaitre une Bulle de bouclier Jr. autour de vous a chaque soin utilise sur vous-meme.",
+      "source": "Revenu de Runners le 12 decembre · Un esprit maitrise a l'epoque revient maitrise · Coffres a esprits · Esprits errants · Localisateur d'esprit · Coffres et ravitaillements",
+      "variants": [
+        "base"
+      ],
+      "icon": true,
+      "carry": {
+        "from": "legacy",
+        "id": "l-zeropoint",
+        "variants": [
+          "base"
+        ]
       }
     }
   ],
   "events": {
     "zone": "America/New_York",
-    "note": "Deux rendez-vous par semaine. Les horaires sont ceux annonces par Epic, en heure de New York ; l'app les convertit a l'heure de votre telephone.",
+    "note": "Un rendez-vous par semaine releve pour l'instant. Les horaires sont en heure de New York ; l'app les convertit a l'heure de votre telephone.",
     "list": [
       {
         "id": "mastery",
@@ -446,26 +410,15 @@
         "day": 1,
         "start": "09:00",
         "hours": 24,
-        "what": "Vingt-quatre heures a deux fois plus d'XP d'esprit et deux fois plus de poussiere. Les coffres a esprits et les avis de recherche apparaissent aussi en plus grand nombre sur l'ile. Le rendez-vous qui remplace le Cheat Code Monday de la saison passee.",
-        "confirmed": true,
+        "what": "Vingt-quatre heures a deux fois plus d'XP d'esprit et deux fois plus de poussiere, avec des coffres a esprits plus nombreux.",
+        "confirmed": false,
         "focus": "master",
         "advice": "Les esprits montent deux fois plus vite : poussez au niveau 5 ce que vous avez deja."
-      },
-      {
-        "id": "captain",
-        "name": "Jour du capitaine",
-        "day": 0,
-        "start": "09:00",
-        "what": "Chaque dimanche, un nouveau capitaine prend la forteresse avec son equipage, son arme et son esprit. Pendant vingt-quatre heures, les variantes de l'esprit du capitaine tombent plus souvent.",
-        "confirmed": true,
-        "focus": "new",
-        "advice": "Le capitaine de la semaine est arrive : son esprit et ses variantes tombent plus souvent pendant vingt-quatre heures.",
-        "hours": 24
       }
     ]
   },
   "mastery": {
-    "note": "Une page de Maitrise s'ouvre chaque semaine, dans l'onglet Tresor du salon. Elle verse des localisateurs fetiches, des feux d'artifice dores et d'autres gizmos, et fait monter l'accessoire de dos Coffre-fort de maitrise des esprits.",
-    "reward": "Maitriser quarante esprits donne le Parapluie Plongeon du navigateur."
+    "note": "Montez un esprit equipe au niveau 5 puis extrayez-le pour le maitriser. La Maitrise verse des gizmos, de l'XP de passe, de la poussiere d'esprit et des cosmetiques.",
+    "reward": "Extraire de nouveaux esprits debloque des couleurs pour la tenue Rosie."
   }
 }

@@ -83,13 +83,16 @@ const override = lire("sprites-override.json");
      `icons/sprites/${sprite.id}.png`, "la case Base reprend l'illustration de l'esprit");
   eq(cells[1].querySelector("img.pvicon").getAttribute("src"),
      `icons/variants/${sprite.id}-${sprite.variants[1]}.png`,
-     "la case Fortune prend l'illustration de sa variante");
+     "la case suivante prend l'illustration de sa variante");
 }
 
 {
   const { document, click } = await boot();
-  click(document.getElementById("btn-legacy"));
-  await new Promise((r) => setTimeout(r, 40));
+  // Override est la deuxieme archive du bouton, apres Treasure Hunters.
+  for (let i = 0; i < 2; i += 1) {
+    click(document.getElementById("btn-legacy"));
+    await new Promise((r) => setTimeout(r, 40));
+  }
   const sprite = override.sprites.find((s) => s.released
     && (s.variants || []).length === override.variants.length);
   const card = document.querySelector(`.card[data-sprite="${sprite.id}"]`);
@@ -148,7 +151,9 @@ const override = lire("sprites-override.json");
 /* Un filtre de piece efface les cases hors sujet sans les retirer : la bande
    se lit par ses positions, une bande qui retrecit ne dit plus laquelle manque. */
 {
-  const sprite = season.sprites.find((s) => s.released);
+  // Il faut une troisieme case qui reste a trouver : avec deux pieces
+  // acquises sur deux, la carte entiere sortirait de Manquants.
+  const sprite = season.sprites.find((s) => s.released && (s.variants || season.variants).length >= 3);
   const vars = sprite.variants || season.variants.map((v) => v.id);
   // Une piece debloquee, une maitrisee, le reste a vide : les trois etats a
   // la fois, pour que chaque filtre ait quelque chose a retenir et a ecarter.
@@ -185,8 +190,11 @@ const override = lire("sprites-override.json");
 
   // Les vignettes du tableau se verifient la ou les images existent : la
   // saison en cours attend encore les siennes.
-  click(document.getElementById("btn-legacy"));
-  await new Promise((r) => setTimeout(r, 40));
+  // Override est la deuxieme archive du bouton, apres Treasure Hunters.
+  for (let i = 0; i < 2; i += 1) {
+    click(document.getElementById("btn-legacy"));
+    await new Promise((r) => setTimeout(r, 40));
+  }
   const vieux = override.sprites.find((s) => s.released && s.icon);
   const archive = document.querySelector(`.card[data-sprite="${vieux.id}"]`);
   ok(archive.querySelectorAll(".vrow").length > 0, "les lignes de l'archive aussi");

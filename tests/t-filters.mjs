@@ -25,14 +25,14 @@ const season = lire("sprites.json");
   eq(panneau.hidden, false, "replie, c'est le CSS qui decide, pas l'attribut");
 }
 
-/* Les trois collections se filtrent de la meme facon : une archive a ses
+/* Les quatre collections se filtrent de la meme facon : une archive a ses
    lignes et ses raretes comme la saison en cours. Le panneau reste servi
    visible partout — c'est la regression qui avait fait disparaitre les
    filtres, et elle revenait par une collection, pas par une taille d'ecran. */
 {
   const { document, click, peek } = await boot();
   const panneau = document.getElementById("filter-panel");
-  for (const attendue of ["override", "legacy", "current"]) {
+  for (const attendue of ["treasure", "override", "legacy", "current"]) {
     click(document.getElementById("btn-legacy"));
     await new Promise((r) => setTimeout(r, 40));
     eq(peek.state.which, attendue, `le bouton mene a ${attendue}`);

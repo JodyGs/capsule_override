@@ -6,6 +6,7 @@ import { PUB, lire, compteur } from "./dom.mjs";
 const { ok, eq, fin } = compteur();
 
 const sprites = lire("sprites.json");
+const treasure = lire("sprites-treasure.json");
 const override = lire("sprites-override.json");
 const legacy = lire("sprites-legacy.json");
 const txt = (f) => readFileSync(join(PUB, f), "utf8");
@@ -22,26 +23,25 @@ const own = (s) => s.variants || [...variantIds];
 const sortis = sprites.sprites.filter((s) => s.released);
 
 /* ---- l'etat du releve ---- */
-eq(sprites.updatedAt, "2026-11-25", "date de releve sprites");
-ok(html.includes("1er novembre 2026"), "date du pied de page");
-eq(sprites.code, "TREASURE", "code de la saison en cours");
-eq(sprites.seasonStart, "2026-11-01", "jour d'ouverture de la saison");
+eq(sprites.updatedAt, "2026-12-12", "date de releve sprites");
+ok(html.includes("12 decembre 2026"), "date du pied de page");
+eq(sprites.code, "INFINITE", "code de la saison en cours");
+eq(sprites.seasonStart, "2026-12-05", "jour d'ouverture de la saison");
 eq(sprites.sprites.length, 17, "esprits catalogues");
-eq(sprites.variants.length, 4, "lignes de variantes");
+eq(sprites.variants.length, 3, "lignes de variantes");
 eq(sortis.length, 17, "esprits sortis");
 const pieces = sortis.reduce((n, s) => n + own(s).length, 0);
-eq(pieces, 59, "pieces obtenables");
+eq(pieces, 28, "pieces obtenables");
 /* Le denominateur ecrit en dur dans la page n'est qu'un repli, le temps que le
    script compte — mais un repli faux fait sauter le chiffre sous les yeux au
-   chargement. Il se verifie contre le total calcule, pas contre une constante
-   qu'il faudrait penser a remonter. */
+   chargement. Il se verifie contre le total calcule. */
 for (const id of ["s-unlocked-d", "s-mastered-d"]) {
   ok(html.includes(`id="${id}">/${pieces}<`), `repli HTML du denominateur ${id}`);
 }
-/* Le chiffre annonce dans les notes doit etre celui que le script calcule :
-   c'est la phrase que l'utilisateur lit avant de compter lui-meme. */
+ok(html.includes(`id="s-full-d">/${sortis.length}<`), "repli HTML du nombre d'esprits");
 ok(html.includes(`<strong>${sortis.length} esprits</strong>`), "les notes annoncent le bon nombre d'esprits sortis");
 ok(html.includes(`<strong>${pieces} pieces</strong>`), "les notes annoncent le bon nombre de pieces");
+ok(html.includes('id="season-mark">INFINITE<'), "le badge porte le code de la saison");
 
 /* ---- ce qui est annonce mais pas sorti ---- */
 const attendus = sprites.sprites.filter((s) => !s.released);
@@ -51,148 +51,102 @@ for (const s of attendus) {
 }
 ok(app.includes("function soonLabel"), "la carte sait afficher la date de sortie");
 ok(app.includes('timeZone: "UTC"'), "la date est lue en UTC, pas dans le fuseau du telephone");
-/* Un fichier servi n'est pas une sortie — mais une sortie vue en partie en
-   est une. Transponder Snail n'est annonce nulle part et ne figure chez aucun
-   suiveur ; il est entre sur un signalement en jeu, recoupe par les fichiers
-   du jeu. Sa fiche doit porter les deux reserves qui vont avec : l'effet ne
-   vient que d'une source, et aucune image n'existe encore. */
-const snail = sprites.sprites.find((s) => s.id === "t-snail");
-ok(snail?.released, "Transponder Snail est dans la liste");
-eq(snail?.unconfirmed, true, "son effet est marque non confirme");
-ok(/signale en partie|fichiers du jeu/i.test(snail?.source || ""), "sa fiche dit d'ou il sort");
-eq((snail?.variants || []).join(","), "base", "il n'a que sa forme de base");
-/* Lil Uzi Vert Jr. est sorti le 8 novembre, avec le capitaine de la semaine
-   deux. Ses trois formes sont confirmees par deux sources ; sa rarete, elle,
-   est contestee et reste « A confirmer ». */
-const uzi = sprites.sprites.find((s) => s.id === "t-liluzi");
-ok(uzi?.released, "Lil Uzi Vert Jr. est sorti");
-ok(!("releasesOn" in (uzi || {})), "et ne porte plus de date d'attente");
-eq(uzi?.rarity, "unknown", "sa rarete contestee n'est pas tranchee a la place du jeu");
-eq(uzi?.icon, true, "il a son illustration");
-ok(existsSync(join(PUB, "icons/sprites/t-liluzi.png")), "dont le fichier est bien la");
-eq((uzi?.variants || []).join(","), "base,fortune,cursed,gold", "et ses quatre formes");
-/* Le 15 novembre : Mini Miku et Squiplash arrivent avec le capitaine Miku et
-   Teto, Zee revient en esprit secret. Sir Oscar the Second est attendu le 22 :
-   il s'affiche dans A venir et ne compte pas. */
-for (const [id, formes, rarete] of [["t-minimiku", "base,fortune,cursed,gold", "mythic"],
-  ["t-squiplash", "base,fortune,cursed,gold", "epic"], ["t-zee", "base", "mythic"],
-  ["t-oscar", "base,fortune,cursed,gold", "legendary"]]) {
+
+/* ---- les dix nouveaux ---- */
+const NOUVEAUX = {
+  "i-fin": "mythic", "i-nox": "legendary", "i-dirk": "legendary", "i-cammo": "legendary",
+  "i-maddival": "epic", "i-burdie": "epic", "i-durrry": "epic",
+  "i-stitchup": "rare", "i-fixem": "rare", "i-specks": "rare",
+};
+for (const [id, rarete] of Object.entries(NOUVEAUX)) {
   const s = sprites.sprites.find((x) => x.id === id);
   ok(s?.released, `${id} est sorti`);
-  eq((s?.variants || []).join(","), formes, `${id} a ses formes`);
-  eq(s?.rarity, rarete, `${id} porte la rarete sur laquelle les sources s'accordent`);
-  ok(existsSync(join(PUB, `icons/sprites/${id}.png`)), `${id} a son illustration`);
-  for (const v of s?.variantIcons || []) ok(existsSync(join(PUB, `icons/variants/${id}-${v}.png`)), `${id}-${v} est la`);
+  eq(s?.rarity, rarete, `${id} porte la rarete sur laquelle les trois traqueurs s'accordent`);
+  eq(own(s || {}).join(","), id === "i-nox" ? "base,infinite,outoftime" : "base,infinite",
+     `${id} a ses formes`);
+  ok(!s?.carry, `${id} est neuf : rien a reprendre`);
 }
-const oscar = sprites.sprites.find((s) => s.id === "t-oscar");
-ok(!("releasesOn" in (oscar || {})), "Sir Oscar the Second ne porte plus de date d'attente");
-ok(!oscar?.unconfirmed, "son effet est recoupe");
+
+/* ---- ceux qui reviennent de Runners ---- */
+/* Le jeu rend un esprit tel qu'on l'avait laisse : l'app reprend la coche de
+   Runners. Pour ca, la fiche garde l'identifiant de Runners — l'illustration
+   suit, deja servie — et dit d'ou elle vient. */
+const REVENANTS = ["l-water", "l-ghost", "l-peely", "l-air", "l-seven", "l-aura", "l-zeropoint"];
+const runnersParId = new Map(legacy.sprites.map((s) => [s.id, s]));
+for (const id of REVENANTS) {
+  const s = sprites.sprites.find((x) => x.id === id);
+  ok(s?.released, `${id} est revenu`);
+  eq(s?.carry?.from, "legacy", `${id} reprend sa coche dans Runners`);
+  eq((s?.carry?.variants || []).join(","), "base", `${id} ne reprend que sa base`);
+  ok(runnersParId.has(s?.carry?.id), `${id} pointe vers une fiche Runners qui existe`);
+  eq(s?.name, runnersParId.get(id)?.name, `${id} garde son nom francais de Runners`);
+  eq(own(s || {}).join(","), "base", `${id} revient en forme de base seulement`);
+  ok(existsSync(join(PUB, `icons/sprites/${id}.png`)), `${id} garde son illustration`);
+}
+eq(sprites.sprites.filter((s) => s.carry).length, REVENANTS.length, "seuls ceux qui reviennent reprennent une coche");
+ok(app.includes("function carryOver") && app.includes("carryOver();"), "l'app fait la reprise au chargement");
+ok(app.includes('const K_CARRY = "capsule-override.carry.v1"'), "et la note dans sa propre clef");
 
 /* ---- variantes ---- */
-eq(sprites.variants.map((v) => v.id).join(","), "base,fortune,cursed,gold",
-   "les trois lignes ouvertes de la saison, dans l'ordre");
-/* Les identifiants restent anglais — ils sont stables et servent de nom de
-   fichier — mais ce qui s'affiche est le nom du jeu en francais. */
-eq(sprites.variants.find((v) => v.id === "cursed").name, "Malediction",
-   "la ligne Cursed porte son nom francais");
-/* La ligne Or est annoncee, a une date que les sources se disputent. Elle n'a rien a faire dans le
-   catalogue avant d'etre ramassable : elle ferait un filtre vide et un
-   denominateur faux. La page, elle, doit l'annoncer. */
-ok(variantIds.has("gold"), "la ligne Or est entree le jour de sa sortie");
-ok(html.includes("22 novembre"), "et la page dit quand");
-const seuls = sortis.filter((s) => own(s).length === 1);
-eq(seuls.map((s) => s.id).sort().join(","), "t-snail,t-sweetdreams,t-zee",
-   "trois esprits sans variante : Doux reves, l'escargot et Zee");
-/* Combien d'esprits portent chaque ligne : les deux lignes de la saison
-   couvrent tout le monde sauf Sweet Dreams. */
-const ATTENDU_PAR_LIGNE = { fortune: 14, cursed: 14, gold: 14 };
-for (const ligne of ["fortune", "cursed", "gold"]) {
-  eq(sortis.filter((s) => own(s).includes(ligne)).length, ATTENDU_PAR_LIGNE[ligne],
-     `esprits avec une ${ligne}`);
-  for (const seul of seuls) ok(!own(seul).includes(ligne), `${seul.id} n'a pas de ${ligne}`);
-}
-/* Cursed se paie : l'app doit le dire, sinon on l'equipe en nageant. */
-ok(/eau vous blesse/i.test(sprites.variants.find((v) => v.id === "cursed").note || ""),
-   "la note Cursed previent du prix a payer");
-/* Chaque ligne doit dire ou on la trouve, sinon le plan d'action retombe sur
-   un « en partie » passe-partout. */
+eq(sprites.variants.map((v) => v.id).join(","), "base,infinite,outoftime",
+   "les lignes de la saison, dans l'ordre");
+ok(!variantIds.has("unvaulted"), "Unvaulted reste dehors tant qu'aucune source ne dit qui la porte");
+ok(/Unvaulted/.test(html), "mais la page l'annonce");
+eq(sortis.filter((s) => own(s).includes("infinite")).length, 10, "les dix nouveaux portent Infinite");
+eq(sortis.filter((s) => own(s).includes("outoftime")).map((s) => s.id).join(","), "i-nox", "Out of Time : Nox seul");
 for (const v of sprites.variants) ok(typeof v.find === "string" && v.find, `la ligne ${v.id} dit ou on la trouve`);
-/* La route a change de nature cette saison : ce n'est plus la fouille, c'est
-   l'affiche puis la carte puis le coffre enterre. Si la fiche ne le dit pas,
-   l'utilisateur cherche avec les reflexes de la saison passee. */
-ok(/avis de recherche/i.test(sprites.variants.find((v) => v.id === "base").find || ""),
-   "la ligne de base explique la chasse aux avis de recherche");
-/* Le vocabulaire est celui du jeu en francais, pas une traduction maison :
-   chercher « affiche » dans l'app ne donnerait rien en partie. */
-ok(!/affiches de recherche/i.test(JSON.stringify(sprites) + html),
-   "nulle part « affiches de recherche » : le jeu dit « avis de recherche »");
+ok(/extrai/i.test(sprites.variants.find((v) => v.id === "base").find || ""),
+   "la ligne de base rappelle qu'un esprit ne compte qu'extrait");
 
 /* ---- les noms ---- */
-/* Epic traduit : cinq des onze esprits n'ont pas le meme nom en francais. Le
-   nom affiche est celui du jeu, le nom anglais reste en sous-titre parce que
-   c'est celui des guides, des listes et des recherches. */
-const NOMS_FR = {
-  "t-halfpeeld": ["Mi-pelure", "Halfpeel'd"], "t-wayfinder": ["Guide", "Wayfinder"],
-  "t-kelper": ["Varech", "Kelper"], "t-squibbly": ["Crapoulpe", "Lil' Squibbly"],
-  "t-sweetdreams": ["Doux reves", "Sweet Dreams"], "t-repete": ["Re-Pete", "Re-Pete"],
-  "t-barry": ["Barry O'Fish", "Barry O'Fish"], "t-exmarks": ["Exmarks", "Exmarks"],
-  "t-plundarrgh": ["Plundarrgh", "Plundarrgh"], "t-chester": ["Chester", "Chester"],
-  "t-flacko": ["Lil' Flacko", "Lil' Flacko"],
-  // Hors annonce : son nom francais a ete releve dans le jeu, pas dans un texte.
-  "t-snail": ["Escargophone", "Transponder Snail"],
-  "t-liluzi": ["Lil Uzi Vert Jr.", "Lil Uzi Vert Jr."],
-  // Arrives apres l'annonce : nom anglais en attendant celui du jeu.
-  "t-zee": ["Zee", "Zee"], "t-minimiku": ["Mini Miku", "Mini Miku"],
-  "t-squiplash": ["Squiplash", "Squiplash"], "t-oscar": ["Sir Oscar the Second", "Sir Oscar the Second"],
-};
-for (const s of sprites.sprites) {
-  const [fr, en] = NOMS_FR[s.id] || [];
-  eq(s.name, fr, `${s.id} porte son nom francais`);
-  ok(String(s.sub).startsWith(en), `${s.id} garde son nom anglais en sous-titre`);
+ok(/version francaise/i.test(sprites.namesNote || ""), "le catalogue dit d'ou viennent les noms");
+for (const s of sprites.sprites.filter((x) => !x.carry)) {
+  ok(String(s.sub).startsWith(s.name), `${s.id} garde son nom anglais en attendant le francais`);
 }
-ok(/version francaise|annonce officielle/i.test(sprites.namesNote || ""),
-   "le catalogue dit d'ou viennent les noms");
 
 /* ---- raretes ---- */
 const rarities = new Set(sprites.rarities.map((r) => r.id));
 sprites.sprites.forEach((s) => ok(rarities.has(s.rarity), `rarete connue pour ${s.id}`));
 const tally = sprites.sprites.reduce((m, s) => ({ ...m, [s.rarity]: (m[s.rarity] || 0) + 1 }), {});
-/* Epic n'a publie aucun palier cette saison. La regle n'est pas « pas de
-   rarete » : c'est « pas de rarete sur une source seule ». Deux traqueurs
-   independants s'accordent sur les onze de l'annonce, palier par palier :
-   elles sont publiees. Les deux fiches qui n'ont qu'une source restent
-   « A confirmer », et le catalogue dit laquelle est laquelle. */
-eq(tally.rare, 3, "esprits Rares");
-eq(tally.epic, 2, "esprits Epiques");
-eq(tally.legendary, 2, "esprits Legendaires");
-eq(tally.mythic, 4, "esprits Mythiques");
-ok(sprites.rarities.some((r) => r.id === "unknown"),
-   "le libelle « A confirmer » reste disponible");
-eq(tally.unknown || 0, 6, "les fiches contestees restent a confirmer");
-eq(sprites.sprites.filter((s) => s.rarity === "unknown").map((s) => s.id).sort().join(","),
-   "t-chester,t-exmarks,t-liluzi,t-snail,t-squibbly,t-wayfinder",
-   "et ce sont les quatre paliers contestes, l'escargot et Lil Uzi");
-ok(/contredit|contestee|ne s'accordent pas/i.test(sprites.rarityNote || ""),
-   "le catalogue dit que les sources se contredisent");
+eq(tally.rare, 5, "esprits Rares");
+eq(tally.epic, 4, "esprits Epiques");
+eq(tally.legendary, 5, "esprits Legendaires");
+eq(tally.mythic, 2, "esprits Mythiques");
+eq(sprites.sprites.filter((s) => s.rarity === "unknown").map((s) => s.id).join(","), "l-aura",
+   "Aura, contestee, reste a confirmer");
+ok(/contestee/i.test(sprites.rarityNote || ""), "le catalogue dit que les sources se contredisent");
 ok(/conteste/i.test(html), "la page l'explique aussi");
 for (const s of sprites.sprites.filter((x) => x.rarity === "unknown")) {
-  ok(/contestee|une seule source|un seul traqueur/i.test(s.source || ""),
-     `${s.id} dit pourquoi sa rarete manque`);
+  ok(/contestee|une seule source|un seul traqueur/i.test(s.source || ""), `${s.id} dit pourquoi sa rarete manque`);
 }
 
-/* ---- l'ordre releve dans le jeu ---- */
-for (const [nom, cat] of [["saison", sprites], ["Override", override]]) {
+/* ---- l'ordre ---- */
+for (const [nom, cat] of [["saison", sprites], ["Treasure Hunters", treasure], ["Override", override]]) {
   const ordre = cat.order;
   eq(new Set(ordre).size, ordre.length, `aucun doublon dans l'ordre (${nom})`);
   eq(ordre.length, cat.sprites.length, `l'ordre couvre tous les esprits (${nom})`);
-  ordre.forEach((id) => ok(cat.sprites.some((s) => s.id === id),
-    `l'ordre ne nomme que des esprits connus : ${id}`));
   cat.sprites.forEach((s) => ok(ordre.includes(s.id), `${s.id} a sa place dans l'ordre (${nom})`));
   ok(/recopie|releve/i.test(cat.orderNote || ""), `l'origine de l'ordre est notee (${nom})`);
 }
-eq(sprites.order[0], "t-halfpeeld", "la grille ouvre sur Halfpeel'd, premier de l'annonce");
-eq(sprites.order.at(-1), "t-oscar", "et se ferme sur le dernier arrive");
+eq(sprites.order[0], "i-fin", "la grille ouvre sur Fin, premier de la liste de lancement");
 ok(app.includes("state.catalogue.order"), "l'app suit l'ordre du catalogue");
+
+/* ---- Treasure Hunters, passee en archive ---- */
+/* Bascule du 5 decembre : le fichier change, la clef reste. 59 pieces
+   intactes, rien a migrer. */
+const tSortis = treasure.sprites.filter((s) => s.released);
+eq(treasure.code, "TREASURE", "code de l'archive Treasure Hunters");
+eq(treasure.sprites.length, 17, "esprits Treasure Hunters");
+eq(tSortis.length, 17, "tous sortis avant la fermeture");
+eq(tSortis.reduce((n, s) => n + (s.variants || []).length, 0), 59, "pieces Treasure Hunters");
+eq(treasure.variants.map((v) => v.id).join(","), "base,fortune,cursed,gold", "ses quatre lignes");
+eq(tSortis.filter((s) => (s.variants || []).includes("gold")).length, 14, "quatorze esprits en Or");
+eq(treasure.sprites.filter((s) => s.rarity === "unknown").length, 6, "six raretes jamais tranchees");
+eq(treasure.seasonEnd, "2026-12-05", "date de fermeture de Treasure Hunters");
+ok(!treasure.events && !treasure.news, "ni rendez-vous ni annonce dans une archive");
+ok(/59/.test(treasure.variantsNote || ""), "l'archive garde son compte definitif");
+ok(/independante/i.test(treasure.note || ""), "et dit qu'elle se coche a part");
+eq(treasure.order.at(-1), "t-oscar", "l'ordre se ferme toujours sur Sir Oscar");
 
 /* ---- filtres ---- */
 ok(/const STATUS = \[/.test(app), "la table des filtres existe");
@@ -222,8 +176,8 @@ ok(html.indexOf('id="deadline"') < html.indexOf('class="scores"'), "l'encadre pa
 
 /* ---- textes permanents : pas de date qui vieillit ---- */
 const DATE_FR = /\b\d{1,2}(?:er)?\s+(janvier|fevrier|février|mars|avril|mai|juin|juillet|aout|août|septembre|octobre|novembre|decembre|décembre)\b/i;
-eq(sprites.events.list.length, 2, "deux rendez-vous par semaine cette saison");
-eq(sprites.events.list.map((e) => e.id).sort().join(","), "captain,mastery", "et ce sont les bons");
+eq(sprites.events.list.map((e) => e.id).join(","), "mastery", "un rendez-vous par semaine releve : le Lundi de maitrise");
+eq(sprites.events.list[0].confirmed, false, "son horaire n'est pas encore confirme cette saison");
 eq(sprites.events.zone, "America/New_York", "les horaires restent en heure de New York");
 for (const e of sprites.events.list) {
   for (const champ of ["name", "what", "advice"]) {
@@ -254,8 +208,8 @@ ok(script.includes("CATCH_SLUG") && script.includes("spritecatch.com/sprites/"),
    "le script sait interroger la deuxieme source");
 ok(script.includes("FNS_SLUG") && script.includes("fnsprites.app/sprites/"),
    "et la troisieme, pour ce que les deux premieres n'ont pas");
-ok(script.indexOf("return fetch(noms, prefix)") < script.indexOf("catch_urls(sprite_id).get(variant)")
-   && script.indexOf("catch_urls(sprite_id).get(variant)") < script.indexOf("FNS_IMAGE.format"),
+ok(script.indexOf("return fetch(noms, prefix)") < script.indexOf("catch_urls(sprite_id).get(")
+   && script.indexOf("catch_urls(sprite_id).get(") < script.indexOf("FNS_IMAGE.format"),
    "elles sont essayees dans l'ordre : wiki, puis Sprite Catch, puis FN Sprite Tracker");
 /* Le troisieme sert aussi des illustrations qui ne sont pas celles du jeu :
    le script doit le dire a qui le relira. */
@@ -299,7 +253,7 @@ ok(script.includes("sprites-override.json"), "le script entretient aussi l'archi
 
 /* Les archives, elles, sont completes : chaque fiche sortie a son fichier,
    chaque fichier declare est precache, et rien ne traine. */
-for (const [nom, cat] of [["Override", override], ["Runners", legacy]]) {
+for (const [nom, cat] of [["Treasure Hunters", treasure], ["Override", override], ["Runners", legacy]]) {
   const connues = new Set(cat.variants.map((v) => v.id));
   for (const s of cat.sprites) {
     if (s.icon) ok(existsSync(join(PUB, `icons/sprites/${s.id}.png`)), `fichier ${s.id}.png (${nom})`);
@@ -323,19 +277,19 @@ for (const s of override.sprites.filter((x) => x.released)) {
    telephone installe a les retelecharger pour consulter l'archive. Runners
    n'y a jamais ete — 117 pieces de plus pour une saison qu'on ouvre une fois
    par an. */
-for (const s of [...sprites.sprites, ...override.sprites]) {
+for (const s of [...sprites.sprites, ...treasure.sprites, ...override.sprites]) {
   if (s.icon) ok(sw.includes(`icons/sprites/${s.id}.png`), `precache base ${s.id}`);
   for (const v of s.variantIcons || []) ok(sw.includes(`icons/variants/${s.id}-${v}.png`), `precache ${s.id}-${v}`);
 }
 /* Garde-fou volontairement rigide : un service worker non renumerote sert
    l'ancienne coquille a tous ceux qui ont deja ouvert l'app. Ce test tombe
    a chaque livraison — c'est le but, on le remonte en connaissance de cause. */
-eq(sw.match(/capsule-v(\d+)/)[1], "71", "version du service worker");
-for (const f of ["./sprites.json", "./sprites-override.json", "./sprites-legacy.json"]) {
+eq(sw.match(/capsule-v(\d+)/)[1], "72", "version du service worker");
+for (const f of ["./sprites.json", "./sprites-treasure.json", "./sprites-override.json", "./sprites-legacy.json"]) {
   ok(sw.includes(f), `catalogue precache ${f}`);
 }
 const refs = [...sw.matchAll(/\.\/icons\/(?:sprites|variants)\/([a-z0-9-]+)\.png/g)].map((m) => m[1]);
-const vivants = new Set([...sprites.sprites, ...override.sprites, ...legacy.sprites].flatMap((s) =>
+const vivants = new Set([...sprites.sprites, ...treasure.sprites, ...override.sprites, ...legacy.sprites].flatMap((s) =>
   [s.id, ...(s.variantIcons || []).map((v) => `${s.id}-${v}`)]));
 refs.forEach((r) => ok(vivants.has(r), `entree vivante dans le service worker : ${r}`));
 eq(new Set(refs).size, refs.length, "aucune entree precachee en double");
@@ -345,7 +299,7 @@ ok(script.includes("_Sprite_-_Item_-_Fortnite.png") && script.includes("_-_Item_
 ok(script.includes("WIKI_ALIAS") && script.includes('"Bushranger"'), "le script accepte des noms de rechange");
 ok(script.includes('sprite.get("custom")'), "le script epargne les fiches maison");
 
-/* ---- les trois collections ---- */
+/* ---- les quatre collections ---- */
 /* La clef de stockage reste collee a sa saison, pas a sa place dans le
    bouton. Le 1er novembre, Override est passee en archive : si sa clef avait
    suivi le fichier « saison en cours », les coches de 162 pieces se seraient
@@ -353,7 +307,8 @@ ok(script.includes('sprite.get("custom")'), "le script epargne les fiches maison
 const table = app.match(/const COLLECTIONS = \{[\s\S]*?\n\};/)[0];
 const slot = (nom) => (table.match(new RegExp(`${nom}\\s*:\\s*\\{[^}]*\\}`)) || [""])[0];
 for (const [nom, fichier, clef] of [
-  ["current", "sprites.json", "capsule-override.treasure.v1"],
+  ["current", "sprites.json", "capsule-override.infinite.v1"],
+  ["treasure", "sprites-treasure.json", "capsule-override.treasure.v1"],
   ["override", "sprites-override.json", "capsule-override.store.v4"],
   ["legacy", "sprites-legacy.json", "capsule-override.legacy.v1"],
 ]) {
@@ -362,7 +317,7 @@ for (const [nom, fichier, clef] of [
   ok(ligne.includes(`"${clef}"`), `${nom} garde sa clef de stockage ${clef}`);
   ok(existsSync(join(PUB, fichier)), `${fichier} est bien servi`);
 }
-eq((table.match(/over: true/g) || []).length, 2, "deux saisons closes");
+eq((table.match(/over: true/g) || []).length, 3, "trois saisons closes");
 ok(!slot("current").includes("over:"), "la saison en cours n'est pas une archive");
 ok(app.includes("const archive = ()"), "l'app a une notion de saison close");
 ok(!/state\.which === "legacy"/.test(app),
@@ -461,7 +416,7 @@ ok(!sprites.news.lines.some((l) => /[<>]/.test(l)), "l'annonce reste du texte");
    fiche qui apparait sans explication ressemble a un bug — et dire ce que
    l'app ne sait pas, parce que c'est la moitie de l'information. */
 const annonce = sprites.news.lines.join(" ");
-ok(/Oscar/.test(annonce) && /Or\b/.test(annonce), "l'annonce nomme ce qui vient d'entrer");
+ok(/Infinite/.test(annonce) && /Runners/.test(annonce), "l'annonce nomme la saison et la reprise des coches");
 ok(/conteste|contredit|non confirme|a relever/i.test(annonce),
    "et dit ce qui reste incertain");
 ok(new RegExp(`${pieces}\\b`).test(annonce), "et annonce le nouveau total de pieces");

@@ -1,0 +1,425 @@
+{
+  "season": "Treasure Hunters — mini-saison de fin de chapitre",
+  "code": "TREASURE",
+  "seasonStart": "2026-11-01",
+  "seasonEnd": "2026-12-05",
+  "updatedAt": "2026-12-05",
+  "note": "Saison terminee le samedi 5 decembre 2026, avec l'evenement de fin de chapitre Out of Time. Ces esprits ne se ramassent plus en partie, sauf ceux que Fortnite Infinite rouvrira : ils restent dans votre Spritedeck, sur la carte de collection Treasure Hunters. Cette collection est independante de la saison en cours : coches, compteurs et export separes.",
+  "variantsNote": "17 esprits et 59 pieces : le compte definitif de la saison, arrete au dernier releve du 25 novembre. Quatre lignes : base, Fortune, Malediction et Or, arrivee le 22 novembre. Six raretes n'ont jamais ete tranchees entre les traqueurs et restent « A confirmer ».",
+  "iconsNote": "Les illustrations viennent de Sprite Catch, et celles de Transponder Snail et de Lil Uzi Vert Jr. de FN Sprite Tracker : au 1er novembre, la Fortnite Wiki n'avait rien publie pour cette saison — les onze noms y renvoyaient une 404, testes un a un. Le script interroge la wiki d'abord et rebasculera dessus des qu'elle publiera. L'escargot est dessine a plat quand tous les autres sont en relief : ce n'est pas un remplissage mais le style de la collaboration One Piece — Fortnite.GG sert le meme fichier sous le nom interne de l'asset, identique octet pour octet.",
+  "namesNote": "Les noms sont ceux de la version francaise du jeu, releves dans l'annonce officielle d'Epic traduite : Mi-pelure, Guide, Varech, Crapoulpe et Doux reves ne s'appellent pas pareil en anglais. Le nom anglais reste en sous-titre, parce que c'est celui que portent les guides et les listes. Escargophone, absent de l'annonce, a ete releve directement dans le jeu : c'est la meme source qui l'avait fait entrer dans la liste.",
+  "rarityNote": "Epic n'a publie aucune rarete pour cette saison, et les traqueurs ne s'accordent pas. Sprite Catch et FN Sprite Tracker tombent d'accord sur les onze de l'annonce ; Fortnite.GG, qui lit la rarete dans les donnees de carte du jeu, en contredit quatre — Exmarks, Chester, Guide et Crapoulpe, chaque fois d'un cran plus bas. Les sept paliers sur lesquels les trois s'accordent sont publies. Les six fiches contestees — les quatre, l'escargot et Lil Uzi Vert Jr. — portent « A confirmer » et disent qui dit quoi. La couleur de la carte dans l'ecran Esprits du jeu tranchera.",
+  "variants": [
+    {
+      "id": "base",
+      "name": "Base",
+      "note": "L'esprit dans sa forme d'origine.",
+      "find": "Reperez un avis de recherche sur un mur et arrachez-le : il se transforme en carte au tresor menant a un coffre a esprits enterre, que la pioche deterre."
+    },
+    {
+      "id": "fortune",
+      "name": "Fortune",
+      "note": "Revele les coffres a proximite, en plus du pouvoir de l'esprit. Premiere des deux lignes de la saison, disponible des le lancement.",
+      "find": "Dans les coffres a esprits rouges, dits rubis, qui n'en donnent que des Fortune. Les avis de recherche et les cartes au tresor y menent aussi."
+    },
+    {
+      "id": "cursed",
+      "name": "Malediction",
+      "note": "Augmente vos chances de trouver des variantes d'esprits rares, mais l'eau vous blesse tant que l'esprit est equipe. Arrivee avec la semaine du capitaine Lil Uzi Vert, alors que les fichiers la portaient des le lancement. Mauvais mariage avec Varech et Barry O'Fish, dont les pouvoirs se jouent dans l'eau.",
+      "find": "Comme la base : avis de recherche, cartes au tresor et coffres a esprits. L'equiper augmente le taux des autres variantes rares."
+    },
+    {
+      "id": "gold",
+      "name": "Or",
+      "note": "Trois fois plus d'XP par elimination, en plus du pouvoir de l'esprit. Arrivee avec la semaine du capitaine Sir Oscar. Doux reves, Transponder Snail et Zee n'en ont pas.",
+      "find": "Comme la base : avis de recherche, cartes au tresor et coffres a esprits. Une Malediction equipee augmente vos chances de tomber dessus."
+    }
+  ],
+  "rarities": [
+    {
+      "id": "rare",
+      "label": "Rare"
+    },
+    {
+      "id": "epic",
+      "label": "Epique"
+    },
+    {
+      "id": "legendary",
+      "label": "Legendaire"
+    },
+    {
+      "id": "mythic",
+      "label": "Mythique"
+    },
+    {
+      "id": "unknown",
+      "label": "A confirmer"
+    }
+  ],
+  "order": [
+    "t-halfpeeld",
+    "t-repete",
+    "t-barry",
+    "t-exmarks",
+    "t-plundarrgh",
+    "t-chester",
+    "t-wayfinder",
+    "t-kelper",
+    "t-squibbly",
+    "t-flacko",
+    "t-sweetdreams",
+    "t-snail",
+    "t-liluzi",
+    "t-zee",
+    "t-minimiku",
+    "t-squiplash",
+    "t-oscar"
+  ],
+  "orderNote": "L'ordre est recopie de l'annonce officielle d'Epic, qui numerote les esprits de cette saison dans l'ecran de collection. Un esprit absent de cette liste se range a la fin.",
+  "sprites": [
+    {
+      "id": "t-halfpeeld",
+      "name": "Mi-pelure",
+      "sub": "Halfpeel'd Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Indique les eliminations sur la carte. Le rayon de detection augmente a chaque niveau.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-repete",
+      "name": "Re-Pete",
+      "sub": "Re-Pete Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Rechargement plus rapide, avec une chance de recuperer les munitions.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-barry",
+      "name": "Barry O'Fish",
+      "sub": "Barry O'Fish Sprite",
+      "rarity": "rare",
+      "released": true,
+      "effect": "Consomme moins d'endurance en sprintant dans l'eau. Donne l'effet torgnole au niveau max.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-exmarks",
+      "name": "Exmarks",
+      "sub": "Exmarks Sprite",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Revele les cartes au tresor et les avis de recherche a proximite. Fait apparaitre une carte au tresor au niveau max.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · A prendre en premier : il raccourcit toutes les autres chasses · Rarete contestee : deux traqueurs la donnent Legendaire, un troisieme Epique",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-plundarrgh",
+      "name": "Plundarrgh",
+      "sub": "Plundarrgh Sprite",
+      "rarity": "mythic",
+      "released": true,
+      "effect": "Ouvrez des coffres pour augmenter la vitesse de la pioche et de deplacement.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-chester",
+      "name": "Chester",
+      "sub": "Chester Sprite",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Peut faire apparaitre du butin supplementaire dans les coffres et annule les degats de chute.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · Rarete contestee : deux traqueurs la donnent Legendaire, un troisieme Epique",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-wayfinder",
+      "name": "Guide",
+      "sub": "Wayfinder Sprite",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Revele les esprits a proximite et fait apparaitre du butin supplementaire dans les coffres enterres.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · A prendre en premier, avec Exmarks · Rarete contestee : deux traqueurs la donnent Epique, un troisieme Rare",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-kelper",
+      "name": "Varech",
+      "sub": "Kelper Sprite",
+      "rarity": "epic",
+      "released": true,
+      "effect": "Restaure des PV au fil du temps dans l'eau. Les soins augmentent a chaque niveau.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-squibbly",
+      "name": "Crapoulpe",
+      "sub": "Lil' Squibbly Sprite",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Sautez dans les coins de peche pour attraper du poisson et obtenir du butin bonus.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · Rarete contestee : deux traqueurs la donnent Legendaire, un troisieme Epique",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-flacko",
+      "name": "Lil' Flacko",
+      "sub": "Lil' Flacko Sprite · A$AP Rocky",
+      "rarity": "legendary",
+      "released": true,
+      "effect": "Cree une petite onde de choc a l'atterrissage, repoussant les adversaires.",
+      "source": "Peut tomber du boss A$AP Rocky, a bord du S.S. Rocky, sur l'ile Croix-des-Os · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "variantHow": {
+        "base": "Le boss A$AP Rocky peut le lacher, sans garantie. Sinon, comme les autres : affiche, carte, coffre enterre."
+      },
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-sweetdreams",
+      "name": "Doux reves",
+      "sub": "Sweet Dreams Sprite",
+      "rarity": "mythic",
+      "released": true,
+      "effect": "Le cousin eloigne de l'esprit Reve. Octroie un objet aleatoire a chaque gain de niveau, jusqu'a un objet mythique au niveau maximal.",
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base"
+      ],
+      "icon": true
+    },
+    {
+      "id": "t-snail",
+      "name": "Escargophone",
+      "sub": "Transponder Snail Sprite · One Piece",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Donne des ressources supplementaires au ramassage, pour vous et vos equipiers.",
+      "unconfirmed": true,
+      "source": "Avis de recherche · Coffres a esprits · Adversaires elimines · Absent de l'annonce officielle : signale en partie, nomme Escargophone par le jeu et FeedJet dans ses fichiers · Rarete contestee : un traqueur le donne Epique, un autre Legendaire",
+      "variants": [
+        "base"
+      ],
+      "icon": true
+    },
+    {
+      "id": "t-liluzi",
+      "name": "Lil Uzi Vert Jr.",
+      "sub": "Lil Uzi Vert Jr. Sprite",
+      "rarity": "unknown",
+      "released": true,
+      "effect": "Declenche un Chug Splash quand vous restaurez votre bouclier. Le temps de recharge raccourcit a chaque niveau.",
+      "source": "Peut tomber du boss Lil Uzi Vert, capitaine de la semaine, avec son Lil' SMG · Avis de recherche · Coffres a esprits · Adversaires elimines · Rarete contestee : un traqueur le donne Mythique, deux autres Legendaire",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "variantHow": {
+        "base": "Le boss Lil Uzi Vert peut le lacher, sans garantie : Epic ecrit « peut etre a vous ». Sinon, comme les autres : avis, carte, coffre enterre."
+      },
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-zee",
+      "name": "Zee",
+      "sub": "Zee Sprite",
+      "rarity": "mythic",
+      "released": true,
+      "effect": "Le retour de l'esprit du Point zero. Octroie des charges de ruee du Point zero qui se regenerent.",
+      "source": "Esprit secret, comme Doux reves : il n'apparait dans le menu qu'une fois obtenu · Localisateur fetiche ou echange · Avis de recherche · Coffres a esprits",
+      "variants": [
+        "base"
+      ],
+      "icon": true
+    },
+    {
+      "id": "t-minimiku",
+      "name": "Mini Miku",
+      "sub": "Mini Miku Sprite",
+      "rarity": "mythic",
+      "released": true,
+      "effect": "Octroie une Bulle d'amitie quand vous faites une emote avec d'autres joueurs.",
+      "source": "Arrive avec le Jour du capitaine Miku et Teto, a la Villa de l'amitie · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-squiplash",
+      "name": "Squiplash",
+      "sub": "Squiplash Sprite",
+      "rarity": "epic",
+      "released": true,
+      "effect": "Deploie une grenade fumigene soignante quand vos PV sont bas.",
+      "source": "Arrive avec le Jour du capitaine Miku et Teto · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ]
+    },
+    {
+      "id": "t-oscar",
+      "name": "Sir Oscar the Second",
+      "sub": "Sir Oscar the Second Sprite",
+      "rarity": "legendary",
+      "released": true,
+      "effect": "Augmente les degats de la pioche et donne un bref regain de vitesse quand votre bouclier se brise. Les deux bonus augmentent a chaque niveau.",
+      "source": "Peut tomber du boss Sir Oscar, capitaine de l'Oeil du tigre · Avis de recherche · Coffres a esprits · Adversaires elimines",
+      "variants": [
+        "base",
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "icon": true,
+      "variantIcons": [
+        "fortune",
+        "cursed",
+        "gold"
+      ],
+      "variantHow": {
+        "base": "Le boss Sir Oscar peut le lacher, sans garantie. Sinon, comme les autres : avis, carte, coffre enterre."
+      }
+    }
+  ]
+}

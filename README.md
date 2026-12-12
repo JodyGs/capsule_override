@@ -1,16 +1,17 @@
 # Capsule Override
 
-Suivi des esprits de **Fortnite — Treasure Hunters**, la mini-saison qui ferme le chapitre 7.
-Cochez ce que vous avez *débloqué* et *maîtrisé*, variantes Fortune et Malédiction comprises.
+Suivi des esprits de **Fortnite Infinite**, Chapitre 8 Saison 1.
+Cochez ce que vous avez *débloqué* et *maîtrisé*, variantes Infinite comprises.
 
 Application web **installable sur iPhone et Android**, qui fonctionne hors connexion.
 **Aucun compte, aucun serveur, aucune base de données** : vos coches sont écrites dans le
 stockage du téléphone et y restent. Thème clair, sombre ou automatique, au choix.
 
-Trois collections cohabitent sans jamais se mélanger : la **saison en cours**
-(Treasure Hunters) et deux **saisons closes** — Chapitre 7 Saison 4 « Override » et
-Chapitre 7 Saison 3 « Runners » —, accessibles par le bouton de collection. Chacune garde
-ses coches, ses compteurs et son export.
+Quatre collections cohabitent sans jamais se mélanger : la **saison en cours**
+(Fortnite Infinite) et trois **saisons closes** — Treasure Hunters, Chapitre 7 Saison 4
+« Override » et Chapitre 7 Saison 3 « Runners » —, accessibles par le bouton de collection.
+Chacune garde ses coches, ses compteurs et son export. Une seule exception, voulue : les
+esprits de Runners qui reviennent dans Fortnite Infinite y reprennent leur coche.
 
 ---
 
@@ -77,6 +78,7 @@ ne savent pas le faire), puis **Partager → Sur l'écran d'accueil → Ajouter*
 ## Où vivent les données
 
 Tout est dans le `localStorage` du navigateur, **une clé par saison** :
+`capsule-override.infinite.v1` pour Fortnite Infinite,
 `capsule-override.treasure.v1` pour Treasure Hunters, `capsule-override.store.v4` pour
 Override, `capsule-override.legacy.v1` pour Runners. Le thème est sous
 `capsule-override.theme`, le pseudo Epic sous `capsule-override.player.v1`. (Une clé
@@ -179,15 +181,16 @@ que le retour ne commence pas par une chasse aux couleurs disparues.
 
 ---
 
-## Les saisons closes : Override et Runners
+## Les saisons closes : Treasure Hunters, Override et Runners
 
-Le bouton de collection, à côté de Réglages, **tourne** sur les trois saisons et annonce
+Le bouton de collection, à côté de Réglages, **tourne** sur les quatre saisons et annonce
 toujours le nom de la suivante — `CYCLE` est simplement l'ordre des clés de `COLLECTIONS`.
-Deux d'entre elles sont closes :
+Trois d'entre elles sont closes :
 
 | Saison | Fichier | Clé de stockage | Compte |
 | --- | --- | --- | --- |
-| Treasure Hunters | `sprites.json` | `capsule-override.treasure.v1` | 17 esprits, 59 pièces |
+| Fortnite Infinite (C8 S1, en cours) | `sprites.json` | `capsule-override.infinite.v1` | 17 esprits, 28 pièces |
+| Treasure Hunters | `sprites-treasure.json` | `capsule-override.treasure.v1` | 17 esprits, 59 pièces |
 | Override (C7 S4) | `sprites-override.json` | `capsule-override.store.v4` | 27 esprits, 162 pièces |
 | Runners (C7 S3) | `sprites-legacy.json` | `capsule-override.legacy.v1` | 25 esprits, 117 pièces |
 
@@ -205,6 +208,27 @@ piège silencieux.
 Les coches, elles, **ne sont pas gelées** : une archive se complète encore, puisque les
 esprits restent consultables au Jardin des esprits et que l'on peut vouloir rattraper son
 relevé après coup.
+
+### Les esprits qui reviennent : la reprise des coches
+
+Fortnite Infinite rouvre sept esprits de Runners — Eau, Fantôme et Peely le 5 décembre,
+Air, Sept, Aura et Point Zéro le 12 — et le jeu les rend tels qu'on les avait laissés : un
+esprit maîtrisé revient maîtrisé. L'app fait pareil. La fiche garde l'identifiant de Runners
+(`l-water`…), ce qui lui fait garder son illustration, et porte
+`carry: { from: "legacy", variants: ["base"] }`. Au chargement de la saison, `carryOver()`
+lit la coche de base dans Runners et la recopie dans la nouvelle saison si elle y est plus
+avancée.
+
+Trois règles tiennent la reprise honnête :
+
+- **Runners n'est que lu**, jamais écrit. Ses anciennes variantes (Or, Gummy, Galaxie…)
+  restent chez lui : seule la base revient, puisque c'est la seule forme rouverte.
+- **Une reprise ne se fait qu'une fois.** Elle est notée dans
+  `capsule-override.carry.v1`, par saison, esprit et variante. Décocher ensuite dans la
+  nouvelle saison est un choix que le chargement suivant ne défait pas, et *Tout effacer*
+  ne fait pas revenir les reprises.
+- **Une coche plus récente dans Runners est encore reprise**, puisque rien n'avait été
+  repris pour elle. Une coche plus avancée dans la nouvelle saison n'est jamais rabaissée.
 
 ### Les variantes, reconstituées fichier par fichier
 
@@ -239,7 +263,7 @@ Créez un `public/sprites-<saison>.json` sur le même modèle, ajoutez-le à `CO
 `public/app.js`, ses identifiants à `WIKI_NAME` dans `scripts/fetch-sprite-icons.py`, son
 chemin à `CATALOGUES` dans le même script, et son fichier à la liste du service worker. Les
 identifiants d'esprits doivent être préfixés pour ne pas entrer en collision d'une saison à
-l'autre (`l-` pour Runners, `t-` pour Treasure Hunters) : le dossier d'icônes est commun.
+l'autre (`l-` pour Runners, `t-` pour Treasure Hunters, `i-` pour Fortnite Infinite) : le dossier d'icônes est commun.
 
 **Faire passer la saison en cours en archive**, c'est l'opération inverse, et elle tient en
 trois règles apprises le 1er novembre 2026 :
@@ -586,6 +610,19 @@ un tri stable qui conserve l'ordre du fichier à l'intérieur de chaque groupe. 
 couvrent ce retour : l'un démarre l'app sur un catalogue inversé, l'autre y injecte un esprit
 non sorti et vérifie qu'il se range en dernier sans compter dans le total.
 
+**État au 12 décembre 2026** : bascule vers **Fortnite Infinite** (Chapitre 8 Saison 1,
+ouverte le 5 décembre après l'événement Out of Time). Treasure Hunters passe en archive :
+son catalogue devient `sprites-treasure.json`, sa clé ne bouge pas, ses 59 pièces restent
+cochées. La nouvelle saison ouvre à **17 esprits** et **28 pièces** : dix nouveaux, chacun
+avec sa forme **Infinite** (de la poussière d'esprit dans les lieux Infinite), la forme
+**Out of Time** de Nox, offerte pendant l'événement, et sept esprits de **Runners** qui
+reviennent en forme de base, avec reprise de leurs coches. Les raretés des dix nouveaux
+s'accordent chez Dexerto, AccountShark et Sprite Catch ; **Aura** est contestée (Légendaire
+dans Runners, Épique cette saison) et porte « À confirmer ». La forme **Unvaulted** des
+esprits qui reviennent n'est pas comptée : aucune source ne dit encore lesquels la portent.
+Les noms des dix nouveaux restent en anglais en attendant la version française. Fin du
+passe annoncée le 3 mars 2027, heure non confirmée.
+
 **État au 25 novembre 2026** : **Sir Oscar the Second** est sorti le 22 avec le capitaine
 Sir Oscar, et la **ligne Or** avec lui : quatorze esprits la portent, tous sauf Doux rêves,
 Transponder Snail et Zee. Treasure Hunters passe à **17 esprits** et **59 pièces**. Oscar est
@@ -732,9 +769,9 @@ longueurs hors bornes, normalisation des espaces, relecture de l'ancien format, 
 qui n'écrit rien, effacement, étanchéité vis-à-vis de *Tout effacer*, et le fait que l'icône,
 l'effet, la source et le tableau des variantes restent enfants directs de la carte.
 
-Les catalogues ont le leur, **1910 vérifications** qui tournent sans navigateur — 2199 avec
-les quatre autres fichiers de tests, tous au vert : les comptes publiés (17 esprits et 59
-pièces cette saison, 27 et 162 dans Override, 25 et 117 dans Runners, la sauvegarde
+Les catalogues ont le leur, **2006 vérifications** qui tournent sans navigateur — 2255 avec
+les quatre autres fichiers de tests, tous au vert : les comptes publiés (17 esprits et 28
+pièces cette saison, 17 et 59 dans Treasure Hunters, 27 et 162 dans Override, 25 et 117 dans Runners, la sauvegarde
 des 56 codes et l'absence de toute trace d'eux dans l'app), la table des collections et le fait que **chaque clé de stockage reste collée à
 sa saison**, l'échéance du passe et sa réserve sur l'heure, l'absence de date périmée dans
 les textes permanents, la répartition des raretés, l'absence de code en double, le fait qu'aucun code
